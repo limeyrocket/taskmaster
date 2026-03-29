@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none" width="320" height="64">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Icon mark: Geometric square with an abstract "done" slash -->
+  <!-- Outer square -->
+  <rect x="4" y="4" width="56" height="56" rx="10" stroke="#0a0a0a" stroke-width="2" fill="none"/>
+  <!-- Inner check / completion mark — two intersecting lines forming a minimal "T" mark -->
+  <!-- Horizontal bar -->
+  <line x1="16" y1="32" x2="48" y2="32" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Vertical accent — offset right to make it feel like a cursor or pointer -->
+  <line x1="36" y1="20" x2="36" y2="44" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Small dot — the "focus" point -->
+  <circle cx="36" cy="32" r="3" fill="#0a0a0a"/>
+
+  <!-- Wordmark -->
+  <text
+    x="76"
+    y="40"
+    font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+    font-size="26"
+    font-weight="500"
+    letter-spacing="-0.5"
+    fill="#0a0a0a"
+  >taskmaster</text>
+</svg>

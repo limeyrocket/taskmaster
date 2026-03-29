@@ -1,0 +1,21 @@
+<div id="category-list">
+  {% for cat in categories %}
+  <div id="category-{{ cat.id }}" class="category-item">
+    <span
+      class="category-item__dot"
+      style="background-color: {{ cat.color }};"
+    ></span>
+    <span class="category-item__name">{{ cat.name }}</span>
+    <button
+      class="category-item__delete"
+      hx-delete="/categories/{{ cat.id }}"
+      hx-target="#category-{{ cat.id }}"
+      hx-swap="outerHTML"
+      hx-confirm="Delete category '{{ cat.name }}'?"
+      aria-label="Delete {{ cat.name }}"
+    >✕</button>
+  </div>
+  {% else %}
+  <p class="category-item--empty">No categories yet.</p>
+  {% endfor %}
+</div>

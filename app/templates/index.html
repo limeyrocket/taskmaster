@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+
+  <header class="main-content__header">
+    <h1 class="main-content__heading">Tasks</h1>
+    <span class="main-content__count">{{ tasks | length }} task{{ 's' if tasks | length != 1 }}</span>
+  </header>
+
+  <!-- Add task form -->
+  <form
+    class="task-form"
+    hx-post="/tasks"
+    hx-target="#task-list"
+    hx-swap="outerHTML"
+    hx-on::after-request="this.reset()"
+  >
+    <div class="task-form__row task-form__row--primary">
+      <input
+        class="task-form__input task-form__input--title"
+        type="text"
+        name="title"
+        placeholder="Add a new task…"
+        maxlength="200"
+        required
+        autofocus
+      >
+      <button class="task-form__submit" type="submit">Add</button>
+    </div>
+    <div class="task-form__row task-form__row--meta">
+      <select class="task-form__select" name="priority">
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+        <option value="low">Low</option>
+      </select>
+      <select class="task-form__select" name="category_id">
+        <option value="">No category</option>
+        {% for cat in categories %}
+        <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+      <input
+        class="task-form__input task-form__input--description"
+        type="text"
+        name="description"
+        placeholder="Description (optional)"
+        maxlength="500"
+      >
+    </div>
+  </form>
+
+  <!-- Task list — HTMX target -->
+  <div id="task-list">
+    {% include "partials/task_list.html" %}
+  </div>
+
+</div>
+{% endblock %}

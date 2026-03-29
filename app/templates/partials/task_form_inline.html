@@ -1,0 +1,51 @@
+<div id="task-{{ task.id }}" class="task-card task-card--editing">
+  <form
+    class="task-form task-form--inline"
+    hx-put="/tasks/{{ task.id }}"
+    hx-target="#task-{{ task.id }}"
+    hx-swap="outerHTML"
+  >
+    <div class="task-form__row task-form__row--primary">
+      <input
+        class="task-form__input task-form__input--title"
+        type="text"
+        name="title"
+        value="{{ task.title }}"
+        maxlength="200"
+        required
+        autofocus
+      >
+    </div>
+    <div class="task-form__row task-form__row--meta">
+      <select class="task-form__select" name="priority">
+        {% for p in ["high", "medium", "low"] %}
+        <option value="{{ p }}" {% if task.priority == p %}selected{% endif %}>{{ p | capitalize }}</option>
+        {% endfor %}
+      </select>
+      <select class="task-form__select" name="category_id">
+        <option value="" {% if not task.category_id %}selected{% endif %}>No category</option>
+        {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if task.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+      <input
+        class="task-form__input task-form__input--description"
+        type="text"
+        name="description"
+        value="{{ task.description }}"
+        placeholder="Description (optional)"
+        maxlength="500"
+      >
+    </div>
+    <div class="task-form__row task-form__row--actions">
+      <button class="task-form__submit" type="submit">Save</button>
+      <button
+        class="task-form__cancel"
+        type="button"
+        hx-get="/tasks/{{ task.id }}"
+        hx-target="#task-{{ task.id }}"
+        hx-swap="outerHTML"
+      >Cancel</button>
+    </div>
+  </form>
+</div>

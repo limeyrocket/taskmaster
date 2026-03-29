@@ -1,0 +1,54 @@
+<div
+  id="task-{{ task.id }}"
+  class="task-card task-card--{{ task.priority }}{% if task.done %} task-card--done{% endif %}"
+>
+  <div class="task-card__left">
+    <!-- Toggle done -->
+    <button
+      class="task-card__toggle"
+      hx-post="/tasks/{{ task.id }}/toggle"
+      hx-target="#task-{{ task.id }}"
+      hx-swap="outerHTML"
+      aria-label="Toggle complete"
+    >
+      <span class="task-card__checkbox{% if task.done %} task-card__checkbox--checked{% endif %}"></span>
+    </button>
+  </div>
+
+  <div class="task-card__body">
+    <p class="task-card__title">{{ task.title }}</p>
+    {% if task.description %}
+    <p class="task-card__description">{{ task.description }}</p>
+    {% endif %}
+    <div class="task-card__meta">
+      <span class="priority-dot priority-dot--{{ task.priority }}" title="{{ task.priority }} priority"></span>
+      <span class="task-card__priority">{{ task.priority | capitalize }}</span>
+      {% if task.category_name %}
+      <span
+        class="category-pill"
+        style="background-color: {{ task.category_color }}22; border-color: {{ task.category_color }}66; color: {{ task.category_color }};"
+      >{{ task.category_name }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="task-card__actions">
+    <!-- Edit -->
+    <button
+      class="task-card__action task-card__action--edit"
+      hx-get="/tasks/{{ task.id }}/edit"
+      hx-target="#task-{{ task.id }}"
+      hx-swap="outerHTML"
+      aria-label="Edit task"
+    >✎</button>
+    <!-- Delete -->
+    <button
+      class="task-card__action task-card__action--delete"
+      hx-delete="/tasks/{{ task.id }}"
+      hx-target="#task-{{ task.id }}"
+      hx-swap="outerHTML"
+      hx-confirm="Delete this task?"
+      aria-label="Delete task"
+    >✕</button>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div id="task-list">
+  {% if tasks %}
+    {% for task in tasks %}
+      {% include "partials/task_item.html" %}
+    {% endfor %}
+  {% else %}
+    <div class="task-list__empty">
+      <p class="task-list__empty-text">No tasks here. Add one above.</p>
+    </div>
+  {% endif %}
+</div>

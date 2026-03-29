@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskmaster — Brand Guidelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #fafafa;
+      --bg-card:   #ffffff;
+      --border:    #e4e4e7;
+      --border-2:  #d1d5db;
+      --text-1:    #09090b;
+      --text-2:    #52525b;
+      --text-3:    #a1a1aa;
+      --accent:    #09090b;
+      --radius:    8px;
+      --gap:       8px;
+      --font:      'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono:      'Geist Mono', 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-1);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Layout ───────────────────────────────────────────────────── */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ─── Nav ──────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,250,250,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-2);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text-1); }
+
+    /* ─── Hero ─────────────────────────────────────────────────────── */
+    .hero {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text-1);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { font-weight: 600; }
+
+    .hero-desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-2);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ─── Section ──────────────────────────────────────────────────── */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-1);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-2);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ─── Cards ────────────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card-grid-2 { grid-template-columns: 1fr 1fr; }
+    .card-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    @media (max-width: 640px) {
+      .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Logo Section ─────────────────────────────────────────────── */
+    .logo-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .logo-display.dark {
+      background: #09090b;
+    }
+
+    .logo-display.dark .logo-wordmark { color: #fafafa; }
+    .logo-display.dark .logo-icon-rect { stroke: #fafafa; }
+    .logo-display.dark .logo-icon-line { stroke: #fafafa; }
+    .logo-display.dark .logo-icon-dot { fill: #fafafa; }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      font-family: var(--font);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #09090b;
+      line-height: 1;
+    }
+
+    .logo-variations {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .logo-var-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Icon mark only */
+    .icon-mark-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* ─── Colors ───────────────────────────────────────────────────── */
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 640px) { .color-row { grid-template-columns: repeat(3, 1fr); } }
+
+    .color-chip {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .color-chip-swatch {
+      height: 56px;
+      width: 100%;
+    }
+
+    .color-chip-meta {
+      padding: 8px 10px;
+      background: var(--bg-card);
+    }
+
+    .color-chip-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-1);
+      display: block;
+    }
+
+    .color-chip-hex {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-3);
+    }
+
+    /* ─── Typography ───────────────────────────────────────────────── */
+    .type-specimen {
+      padding: 40px 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .type-row:first-child { padding-top: 0; }
+
+    .type-meta {
+      width: 120px;
+      flex-shrink: 0;
+    }
+
+    .type-meta-role {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .type-meta-spec {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-3);
+    }
+
+    .type-sample { color: var(--text-1); }
+
+    .t-display    { font-size: 40px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; }
+    .t-h1         { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+    .t-h2         { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; }
+    .t-body       { font-size: 15px; font-weight: 400; line-height: 1.65; }
+    .t-small      { font-size: 13px; font-weight: 400; color: var(--text-2); line-height: 1.5; }
+    .t-label      { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+    .t-mono       { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+
+    /* ─── Spacing ──────────────────────────────────────────────────── */
+    .spacing-grid {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      padding: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .spacing-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spacing-bar {
+      background: var(--text-1);
+      width: 24px;
+      border-radius: 2px;
+      opacity: 0.85;
+    }
+
+    .spacing-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-3);
+      text-align: center;
+    }
+
+    /* ─── Component Demos ──────────────────────────────────────────── */
+    .comp-demo {
+      padding: 40px 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .comp-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 24px;
+    }
+
+    /* Task row */
+    .task-list { display: flex; flex-direction: column; gap: 2px; }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .task-row:hover { background: #f4f4f5; }
+
+    .task-check {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--border-2);
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .task-check.done {
+      background: var(--text-1);
+      border-color: var(--text-1);
+    }
+
+    .task-check.done::after {
+      content: '';
+      display: block;
+      width: 9px;
+      height: 5px;
+      border-left: 1.5px solid #fff;
+      border-bottom: 1.5px solid #fff;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+
+    .task-title {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-1);
+    }
+
+    .task-title.done {
+      color: var(--text-3);
+      text-decoration: line-through;
+    }
+
+    .task-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: #f4f4f5;
+      color: var(--text-3);
+      border: 1px solid var(--border);
+    }
+
+    /* Buttons */
+    .btn-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      height: 36px;
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: none;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      background: var(--text-1);
+      color: #fafafa;
+    }
+
+    .btn-primary:hover { background: #27272a; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-1);
+      border: 1px solid var(--border-2);
+    }
+
+    .btn-secondary:hover { background: #f4f4f5; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-2);
+    }
+
+    .btn-ghost:hover { background: #f4f4f5; color: var(--text-1); }
+
+    /* Input */
+    .input-demo {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border-2);
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: 13px;
+      color: var(--text-1);
+      background: var(--bg-card);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus { border-color: var(--text-1); }
+    .input::placeholder { color: var(--text-3); }
+
+    /* ─── Tone & Voice ─────────────────────────────────────────────── */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) { .voice-grid { grid-template-columns: 1fr; } }
+
+    .voice-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    .voice-card-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-1);
+      margin-bottom: 12px;
+    }
+
+    .voice-card p {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+
+    .voice-do .voice-card-title::before { content: '✓  '; color: #09090b; }
+    .voice-dont .voice-card-title::before { content: '✕  '; color: #a1a1aa; }
+
+    /* ─── Do / Don't ───────────────────────────────────────────────── */
+    .do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) { .do-dont { grid-template-columns: 1fr; } }
+
+    .do-card, .dont-card {
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .do-card { background: #fafafa; }
+    .dont-card { background: #fafafa; }
+
+    .do-card-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #09090b;
+      margin-bottom: 16px;
+    }
+
+    .dont-card-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 16px;
+    }
+
+    /* ─── Footer ───────────────────────────────────────────────────── */
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-3);
+    }
+
+    /* ─── Utilities ────────────────────────────────────────────────── */
+    .mt-4  { margin-top: 4px; }
+    .mt-8  { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mb-8  { margin-bottom: 8px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ─────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="42" height="42" rx="9" stroke="#09090b" stroke-width="1.75" fill="none"/>
+          <line x1="12" y1="24" x2="36" y2="24" stroke="#09090b" stroke-width="1.75" stroke-linecap="round"/>
+          <line x1="27" y1="14" x2="27" y2="34" stroke="#09090b" stroke-width="1.75" stroke-linecap="round"/>
+          <circle cx="27" cy="24" r="2.5" fill="#09090b"/>
+        </svg>
+        <span style="font-family:'Geist',-apple-system,sans-serif;font-size:16px;font-weight:500;letter-spacing:-0.02em;color:#09090b;">taskmaster</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#logo">Logo</a></li>
+        <li><a href="#color">Color</a></li>
+        <li><a href="#type">Typography</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#voice">Voice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ───────────────────────────────────────────────────── -->
+  <div class="container">
+    <div class="hero">
+      <p class="hero-eyebrow">Brand Guidelines · v1.0 · 2026</p>
+      <h1><span>taskmaster</span><br>brand system</h1>
+      <p class="hero-desc">A zen, minimalist identity designed for focus. Monochrome by conviction. Every element earns its place.</p>
+    </div>
+  </div>
+
+  <!-- ─── Logo ───────────────────────────────────────────────────── -->
+  <section id="logo">
+    <div class="container">
+      <p class="section-label">01 — Identity</p>
+      <h2 class="section-title">Logo</h2>
+      <p class="section-desc">The Taskmaster mark is built from two intersecting lines anchored by a focal point — representing the convergence of attention. Always lowercase. Always geometric.</p>
+
+      <!-- Primary lockup — light -->
+      <div class="logo-display mb-16">
+        <div class="logo-lockup">
+          <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+            <rect x="3" y="3" width="42" height="42" rx="9" stroke="#09090b" stroke-width="1.75" fill="none"/>
+            <line x1="12" y1="24" x2="36" y2="24" stroke="#09090b" stroke-width="1.75" stroke-linecap="round"/>
+            <line x1="27" y1="14" x2="27" y2="34" stroke="#09090b" stroke-width="1.75" stroke-linecap="round"/>
+            <circle cx="27" cy="24" r="2.5" fill="#09090b"/>
+          </svg>
+          <span class="logo-wordmark">taskmaster</span>
+        </div>
+      </div>
+      <p class="logo-var-label mb-16">Primary — Light background</p>
+
+      <!-- Primary lockup — dark -->
+      <div class="logo-display dark mb-16">
+        <div class="logo-lockup">
+          <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+            <rect x="3" y="3" width="42" height="42" rx="9" stroke="#fafafa" stroke-width="1.75" fill="none"/>
+            <line x1="12" y1="24" x2="36" y2="24" stroke="#fafafa" stroke-width="1.75" stroke-linecap="round"/>
+            <line x1="27" y1="14" x2="27" y2="34" stroke="#fafafa" stroke-width="1.75" stroke-linecap="round"/>
+            <circle cx="27" cy="24" r="2.5" fill="#fafafa"/>
+          </svg>
+          <span class="logo-wordmark" style="color:#fafafa;">taskmaster</span>
+        </div>
+      </div>
+      <p class="logo-var-label mb-24">Reversed — Dark background</p>
+
+      <!-- Mark only + wordmark only -->
+      <div class="card-grid card-grid-2">
+        <div>
+          <div class="icon-mark-display">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+              <rect x="3" y="3" width="42" height="42" rx="9" stroke="#09090b" stroke-width="1.75" fill="none"/>
+              <line x1="12" y1="24" x2="36" y2="24" stroke="#09090b" stroke-width="1.75" stroke-linecap="round"/>
+              <line x1="27" y1="14" x2="27" y2="34" stroke="#09090b" stroke-width="1.75" stroke-linecap="round"/>
+              <circle cx="27" cy="24" r="2.5" fill="#09090b"/>
+            </svg>
+          </div>
+          <p class="logo-var-label mt-8">Icon mark — Use when space is limited (favicons, app icons)</p>
+        </div>
+        <div>
+          <div class="icon-mark-display">
+            <span style="font-family:'Geist',-apple-system,sans-serif;font-size:32px;font-weight:500;letter-spacing:-0.03em;color:#09090b;">taskmaster</span>
+          </div>
+          <p class="logo-var-label mt-8">Wordmark — Use in text-forward contexts (docs, headers)</p>
+        </div>
+      </div>
+
+      <!-- Logo rules -->
+      <div class="mt-24">
+        <div class="do-dont">
+          <div class="do-card">
+            <p class="do-card-label">Do</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+              <li style="font-size:13px;color:#52525b;">Use on white, off-white (#fafafa), or true black (#09090b) backgrounds</li>
+              <li style="font-size:13px;color:#52525b;">Maintain clear space equal to the icon's height on all sides</li>
+              <li style="font-size:13px;color:#52525b;">Scale proportionally — never distort</li>
+              <li style="font-size:13px;color:#52525b;">Use the reversed version on dark surfaces</li>
+            </ul>
+          </div>
+          <div class="dont-card">
+            <p class="dont-card-label">Don't</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+              <li style="font-size:13px;color:#52525b;">Apply color fills or gradients to the mark</li>
+              <li style="font-size:13px;color:#52525b;">Use on busy or low-contrast backgrounds</li>
+              <li style="font-size:13px;color:#52525b;">Separate the icon from the wordmark in primary contexts</li>
+              <li style="font-size:13px;color:#52525b;">Modify letterforms or icon geometry</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Color ──────────────────────────────────────────────────── -->
+  <section id="color">
+    <div class="container">
+      <p class="section-label">02 — Color</p>
+      <h2 class="section-title">Color System</h2>
+      <p class="section-desc">Monochrome by conviction. The palette is built on a single neutral scale — no brand colors, no accent hues. Contrast creates hierarchy.</p>
+
+      <!-- Neutral scale -->
+      <div class="color-row">
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#09090b;"></div>
+          <div class="color-chip-meta">
+            <span class="color-chip-name">950</span>
+            <span class="color-chip-hex">#09090b</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#18181b;"></div>
+          <div class="color-chip-meta">
+            <span class="color-chip-name">900</span>
+            <span class="color-chip-hex">#18181b</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#52525b;"></div>
+          <div class="color-chip-meta">
+            <span class="color-chip-name">600</span>
+            <span class="color-chip-hex">#52525b</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#a1a1aa;"></div>
+          <div class="color-chip-meta">
+            <span class="color-chip-name">400</span>
+            <span class="color-chip-hex">#a1a1aa</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#e4e4e7;border-bottom:1px solid #e4e4e7;"></div>
+          <div class="color-chip-meta">
+            <span class="color-chip-name">200</span>
+            <span class="color-chip-hex">#e4e4e7</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#fafafa;border-bottom:1px solid #e4e4e7;"></div>
+          <div class="color-chip-meta">
+            <span class="color-chip-name">50</span>
+            <span class="color-chip-hex">#fafafa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Functional assignments -->
+      <div class="card-grid card-grid-3 mt-16">
+        <div class="card">
+          <p style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#a1a1aa;margin-bottom:12px;">Background</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Canvas</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#fafafa</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Card</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#ffffff</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Hover</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#f4f4f5</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <p style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#a1a1aa;margin-bottom:12px;">Text</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Primary</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#09090b</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Secondary</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#52525b</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Muted</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#a1a1aa</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <p style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#a1a1aa;margin-bottom:12px;">Borders</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Subtle</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#e4e4e7</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Default</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#d1d5db</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#52525b;">Focus</span>
+              <span style="font-family:monospace;font-size:11px;color:#a1a1aa;">#09090b</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Typography ─────────────────────────────────────────────── -->
+  <section id="type">
+    <div class="container">
+      <p class="section-label">03 — Typography</p>
+      <h2 class="section-title">Type System</h2>
+      <p class="section-desc">Two typefaces. Geist for UI and prose — geometric, neutral, modern. Geist Mono for labels, metadata, and code — technical, precise, readable.</p>
+
+      <!-- Specimen -->
+      <div class="type-specimen mb-16">
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-role">Display</span>
+            <span class="type-meta-spec">40px / 300</span>
+          </div>
+          <div class="type-sample t-display">Focus on what matters.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-role">Heading 1</span>
+            <span class="type-meta-spec">28px / 500</span>
+          </div>
+          <div class="type-sample t-h1">Your tasks, simplified.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-role">Heading 2</span>
+            <span class="type-meta-spec">20px / 500</span>
+          </div>
+          <div class="type-sample t-h2">Today's priorities</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-role">Body</span>
+            <span class="type-meta-spec">15px / 400</span>
+          </div>
+          <div class="type-sample t-body">Taskmaster helps you stay focused without the noise. Write once, do it right.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-role">Small</span>
+            <span class="type-meta-spec">13px / 400</span>
+          </div>
+          <div class="type-sample t-small">Updated 2 minutes ago · 3 tasks remaining</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-role">Label</span>
+            <span class="type-meta-spec">11px mono / UC</span>
+          </div>
+          <div class="type-sample t-label">In Progress · Priority · Due Today</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-role">Mono</span>
+            <span class="type-meta-spec">13px mono</span>
+          </div>
+          <div class="type-sample t-mono">task_id: tm-2026-0042</div>
+        </div>
+      </div>
+
+      <!-- Font cards -->
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <p style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#a1a1aa;margin-bottom:16px;">Primary — Geist</p>
+          <p style="font-size:32px;font-weight:300;letter-spacing:-0.03em;color:#09090b;line-height:1.1;margin-bottom:12px;">Aa</p>
+          <p style="font-size:13px;color:#52525b;margin-bottom:16px;">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>a b c d e f g h i j k l m n o p q r s t u v w x y z<br>0 1 2 3 4 5 6 7 8 9 ! @ # $ % &amp;</p>
+          <p style="font-family:'Geist Mono',monospace;font-size:11px;color:#a1a1aa;">Weights: 300 · 400 · 500 · 600<br>Google Fonts · Variable</p>
+        </div>
+        <div class="card">
+          <p style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#a1a1aa;margin-bottom:16px;">Monospace — Geist Mono</p>
+          <p style="font-family:'Geist Mono',monospace;font-size:32px;font-weight:300;letter-spacing:-0.02em;color:#09090b;line-height:1.1;margin-bottom:12px;">Aa</p>
+          <p style="font-family:'Geist Mono',monospace;font-size:13px;color:#52525b;margin-bottom:16px;">A B C D E F G H I J K<br>a b c d e f g h i j k<br>0 1 2 3 4 5 6 7 8 9</p>
+          <p style="font-family:'Geist Mono',monospace;font-size:11px;color:#a1a1aa;">Weights: 300 · 400 · 500<br>Google Fonts · Monospaced</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Spacing ────────────────────────────────────────────────── -->
+  <section>
+    <div class="container">
+      <p class="section-label">04 — Spacing</p>
+      <h2 class="section-title">8pt Grid</h2>
+      <p class="section-desc">All spacing is derived from multiples of 8. This creates visual harmony across every density and screen size.</p>
+
+      <div class="spacing-grid">
+        <div class="spacing-item">
+          <div class="spacing-bar" style="height:4px;"></div>
+          <span class="spacing-label">4px<br>0.5×</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-bar" style="height:8px;"></div>
+          <span class="spacing-label">8px<br>1×</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-bar" style="height:16px;"></div>
+          <span class="spacing-label">16px<br>2×</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-bar" style="height:24px;"></div>
+          <span class="spacing-label">24px<br>3×</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-bar" style="height:32px;"></div>
+          <span class="spacing-label">32px<br>4×</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-bar" style="height:48px;"></div>
+          <span class="spacing-label">48px<br>6×</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-bar" style="height:64px;"></div>
+          <span class="spacing-label">64px<br>8×</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-bar" style="height:96px;"></div>
+          <span class="spacing-label">96px<br>12×</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Components ────────────────────────────────────────────── -->
+  <section id="components">
+    <div class="container">
+      <p class="section-label">05 — Components</p>
+      <h2 class="section-title">UI Components</h2>
+      <p class="section-desc">Component anatomy follows one rule: no decoration for its own sake. Every border, radius, and shadow exists to communicate state.</p>
+
+      <!-- Task list -->
+      <div class="comp-demo mb-16">
+        <p class="comp-label">Task row</p>
+        <div class="task-list">
+          <div class="task-row">
+            <div class="task-check done"></div>
+            <span class="task-title done">Set up project structure</span>
+            <span class="task-tag">done</span>
+          </div>
+          <div class="task-row" style="background:#f4f4f5;">
+            <div class="task-check"></div>
+            <span class="task-title">Design brand system</span>
+            <span class="task-tag">in progress</span>
+          </div>
+          <div class="task-row">
+            <div class="task-check"></div>
+            <span class="task-title">Write onboarding copy</span>
+            <span class="task-tag">today</span>
+          </div>
+          <div class="task-row">
+            <div class="task-check"></div>
+            <span class="task-title">Review with stakeholders</span>
+            <span class="task-tag">later</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="comp-demo mb-16">
+        <p class="comp-label">Buttons</p>
+        <div class="btn-row">
+          <button class="btn btn-primary">Add task</button>
+          <button class="btn btn-secondary">Filter</button>
+          <button class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="comp-demo">
+        <p class="comp-label">Input</p>
+        <div class="input-demo">
+          <input class="input" type="text" placeholder="What needs to be done?" />
+          <button class="btn btn-primary">Add</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Voice & Tone ──────────────────────────────────────────── -->
+  <section id="voice">
+    <div class="container">
+      <p class="section-label">06 — Voice</p>
+      <h2 class="section-title">Voice &amp; Tone</h2>
+      <p class="section-desc">Taskmaster speaks like a focused colleague — direct, calm, never chatty. Every word is chosen because it needs to be there.</p>
+
+      <div class="voice-grid">
+        <div class="voice-card voice-do">
+          <p class="voice-card-title">Clear</p>
+          <p>Write like you're telling someone what to do, not explaining why they should. Skip filler words.</p>
+        </div>
+        <div class="voice-card voice-do">
+          <p class="voice-card-title">Calm</p>
+          <p>Never urgent unless urgency is real. Avoid exclamation marks. The app should feel steady.</p>
+        </div>
+        <div class="voice-card voice-dont">
+          <p class="voice-card-title">Not cute</p>
+          <p>No jokes in error states. No emojis in UI copy. Don't make light of failure.</p>
+        </div>
+        <div class="voice-card voice-dont">
+          <p class="voice-card-title">Not verbose</p>
+          <p>If a label can be one word, use one word. Confirmations should be one line, max.</p>
+        </div>
+      </div>
+
+      <!-- Examples -->
+      <div class="card mt-24">
+        <p style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#a1a1aa;margin-bottom:20px;">Copy examples</p>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:16px;border-bottom:1px solid #e4e4e7;">
+            <div>
+              <span style="font-family:monospace;font-size:10px;color:#09090b;letter-spacing:0.06em;text-transform:uppercase;">Do</span>
+              <p style="font-size:14px;color:#09090b;margin-top:6px;">Task deleted.</p>
+            </div>
+            <div>
+              <span style="font-family:monospace;font-size:10px;color:#a1a1aa;letter-spacing:0.06em;text-transform:uppercase;">Don't</span>
+              <p style="font-size:14px;color:#a1a1aa;margin-top:6px;">Oops! Your task has been removed from your list. Hope that's okay! 😊</p>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:16px;border-bottom:1px solid #e4e4e7;">
+            <div>
+              <span style="font-family:monospace;font-size:10px;color:#09090b;letter-spacing:0.06em;text-transform:uppercase;">Do</span>
+              <p style="font-size:14px;color:#09090b;margin-top:6px;">3 tasks due today.</p>
+            </div>
+            <div>
+              <span style="font-family:monospace;font-size:10px;color:#a1a1aa;letter-spacing:0.06em;text-transform:uppercase;">Don't</span>
+              <p style="font-size:14px;color:#a1a1aa;margin-top:6px;">You've got a busy day ahead! Let's tackle those 3 tasks together! 🚀</p>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+              <span style="font-family:monospace;font-size:10px;color:#09090b;letter-spacing:0.06em;text-transform:uppercase;">Do</span>
+              <p style="font-size:14px;color:#09090b;margin-top:6px;">No tasks. Add one to get started.</p>
+            </div>
+            <div>
+              <span style="font-family:monospace;font-size:10px;color:#a1a1aa;letter-spacing:0.06em;text-transform:uppercase;">Don't</span>
+              <p style="font-size:14px;color:#a1a1aa;margin-top:6px;">Your canvas is blank! Time to paint it with productivity! ✨</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────── -->
+  <div class="container">
+    <footer>
+      <div class="footer-inner">
+        <span class="footer-text">taskmaster · brand guidelines · v1.0</span>
+        <span class="footer-text">© 2026 Buckler Solutions Inc.</span>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>

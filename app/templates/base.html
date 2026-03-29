@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskmaster</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="layout__sidebar">
+      <div class="sidebar">
+
+        <div class="sidebar__brand">
+          <span class="sidebar__logo">✦</span>
+          <span class="sidebar__title">Taskmaster</span>
+        </div>
+
+        <nav class="sidebar__nav">
+          <p class="sidebar__section-label">Filters</p>
+
+          <div class="filter-bar">
+            <p class="filter-bar__label">Priority</p>
+            <div class="filter-bar__group">
+              {% set priorities = [("all", "All"), ("high", "High"), ("medium", "Medium"), ("low", "Low")] %}
+              {% for val, label in priorities %}
+              <button
+                class="filter-bar__button {% if filters.priority == val %}filter-bar__button--active{% endif %}"
+                hx-get="/"
+                hx-target="#task-list"
+                hx-swap="outerHTML"
+                hx-push-url="true"
+                hx-vals='{"priority": "{{ val }}", "category_id": "{{ filters.category_id }}", "sort_by": "{{ filters.sort_by }}"}'
+              >{{ label }}</button>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <p class="filter-bar__label">Sort by</p>
+            <div class="filter-bar__group">
+              {% set sorts = [("created", "Newest"), ("priority", "Priority"), ("title", "Title")] %}
+              {% for val, label in sorts %}
+              <button
+                class="filter-bar__button {% if filters.sort_by == val %}filter-bar__button--active{% endif %}"
+                hx-get="/"
+                hx-target="#task-list"
+                hx-swap="outerHTML"
+                hx-push-url="true"
+                hx-vals='{"priority": "{{ filters.priority }}", "category_id": "{{ filters.category_id }}", "sort_by": "{{ val }}"}'
+              >{{ label }}</button>
+              {% endfor %}
+            </div>
+          </div>
+        </nav>
+
+        <div class="sidebar__categories">
+          <p class="sidebar__section-label">Categories</p>
+          <div id="category-list">
+            {% include "partials/category_list.html" %}
+          </div>
+
+          <form
+            class="category-form"
+            hx-post="/categories"
+            hx-target="#category-list"
+            hx-swap="outerHTML"
+            hx-on::after-request="this.reset()"
+          >
+            <input
+              class="category-form__input"
+              type="text"
+              name="name"
+              placeholder="New category…"
+              maxlength="40"
+              required
+            >
+            <input class="category-form__color" type="color" name="color" value="#A78BFA">
+            <button class="category-form__submit" type="submit">+</button>
+          </form>
+        </div>
+
+      </div>
+    </aside>
+
+    <main class="layout__main">
+      {% block content %}{% endblock %}
+    </main>
+
+  </div>
+</body>
+</html>
